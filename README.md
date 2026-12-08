@@ -4,7 +4,9 @@ A structured collection of **Low-Level Design concepts, SOLID principles, and De
 
 This repository documents my journey of learning Low-Level Design (LLD) for software engineering interviews and real-world backend development.
 
-The examples are primarily based on a **Food Delivery Service (similar to Swiggy/Zomato)** to understand how design principles and patterns solve practical software engineering problems.
+The implementations primarily use a **Food Delivery Service (similar to Swiggy/Zomato)** as a running example to understand how object-oriented design principles and design patterns solve practical software engineering problems.
+
+---
 
 ## Repository Structure
 
@@ -19,42 +21,50 @@ Low-Level-Design/
 │   └── DIP/
 │
 ├── DesignPatterns/
-│   ├── Strategy/
-│   ├── Observer/
-│   ├── Decorator/
-│   ├── SimpleFactory/
-│   ├── AbstractFactory/
-│   ├── Singleton/
-│   ├── ChainOfResponsibility/
-│   ├── Proxy/
-│   ├── Builder/
-│   ├── State/
-│   ├── Adapter/
-│   ├── Facade/
-│   ├── Command/
-│   ├── TemplateMethod/
-│   ├── Composite/
-│   ├── Bridge/
-│   ├── Mediator/
-│   ├── Iterator/
-│   └── Prototype/
+│   │
+│   ├── Creational/
+│   │   ├── SimpleFactory/
+│   │   ├── AbstractFactory/
+│   │   ├── Builder/
+│   │   ├── Prototype/
+│   │   └── Singleton/
+│   │
+│   ├── Structural/
+│   │   ├── Adapter/
+│   │   ├── Bridge/
+│   │   ├── Composite/
+│   │   ├── Decorator/
+│   │   ├── Facade/
+│   │   └── Proxy/
+│   │
+│   └── Behavioral/
+│       ├── ChainOfResponsibility/
+│       ├── Command/
+│       ├── Iterator/
+│       ├── Mediator/
+│       ├── Observer/
+│       ├── State/
+│       ├── Strategy/
+│       └── TemplateMethod/
 │
 └── README.md
 ```
 
-*The repository will evolve as more concepts and implementations are added.*
+*The directory names above describe the conceptual organization. Existing implementation paths are maintained in the repository.*
 
-## 1. SOLID Principles
+---
+
+# 1. SOLID Principles
 
 The five SOLID principles form the foundation of maintainable object-oriented software design.
 
-| Principle | Description | Status |
-|---|---|---|
-| SRP | Single Responsibility Principle | Completed |
-| OCP | Open/Closed Principle | Completed |
-| LSP | Liskov Substitution Principle | Completed |
-| ISP | Interface Segregation Principle | Completed |
-| DIP | Dependency Inversion Principle | Completed |
+| Principle | Description |
+|---|---|
+| SRP | Single Responsibility Principle |
+| OCP | Open/Closed Principle |
+| LSP | Liskov Substitution Principle |
+| ISP | Interface Segregation Principle |
+| DIP | Dependency Inversion Principle |
 
 ### Key Concepts Covered
 
@@ -64,126 +74,240 @@ The five SOLID principles form the foundation of maintainable object-oriented so
 - Dependency Injection
 - Constructor and method injection
 - Loose coupling and high cohesion
+- Composition over inheritance
 
-## 2. Design Patterns
+**Status:** All five SOLID principles implemented.
 
-Design patterns provide reusable solutions to commonly occurring software design problems.
+---
 
-### Completed Patterns
+# 2. Design Patterns
 
-| # | Design Pattern | Core Concept |
-|---|---|---|
-| 1 | Strategy | Encapsulate interchangeable algorithms |
-| 2 | Observer | Notify multiple observers about state changes |
-| 3 | Decorator | Dynamically add responsibilities to objects |
-| 4 | Simple Factory | Centralize object creation |
-| 5 | Abstract Factory | Create families of related objects |
-| 6 | Singleton | Ensure a single shared instance |
-| 7 | Chain of Responsibility | Pass requests through a chain of handlers |
-| 8 | Proxy | Control access to another object |
-| 9 | Builder | Construct complex objects step by step |
-| 10 | State | Change object behaviour based on its current state |
-| 11 | Adapter | Make incompatible interfaces work together |
+Design patterns are reusable approaches to commonly occurring software design problems.
 
-### Upcoming Patterns
+The repository covers three major categories of design patterns.
 
-| Design Pattern | Core Concept |
-|---|---|
-| Facade | Simplify interactions with complex subsystems |
-| Command | Encapsulate requests as objects |
-| Template Method | Define reusable algorithm structures |
-| Composite | Represent hierarchical structures as trees |
-| Bridge | Separate abstraction from implementation |
-| Mediator | Centralize communication between components |
-| Iterator | Traverse collections without exposing internal structure |
-| Prototype | Create objects by cloning existing instances |
+## 2.1 Creational Design Patterns
 
-*Upcoming patterns will be prioritized based on their practical relevance in real-world applications and LLD interviews.*
+Creational patterns deal with object creation mechanisms, helping make systems independent of how objects are instantiated and configured.
 
-## 3. Practical Examples
+| # | Pattern | Core Idea | Practical Example |
+|---|---|---|---|
+| 1 | Simple Factory | Centralize object creation | Creating different payment methods |
+| 2 | Abstract Factory | Create families of related objects | Creating payment and notification components for different platforms |
+| 3 | Builder | Construct complex objects step by step | Creating customized food orders |
+| 4 | Prototype | Create objects by cloning existing instances | Duplicating predefined order configurations |
+| 5 | Singleton | Ensure a single shared instance | Application configuration or shared service |
+
+![Creational Design Patterns](images/Creational%20Design%20Patterns%20Cheat%20Sheet.png)
+
+### Key Takeaways
+
+- Separate object creation from business logic.
+- Avoid tightly coupling clients to concrete implementations.
+- Handle complex object construction cleanly.
+- Control object instantiation and lifecycle.
+
+**Status:** All five implemented.
+
+*Note: Simple Factory is a commonly used creational idiom, not one of the original 23 GoF design patterns.*
+
+## 2.2 Structural Design Patterns
+
+Structural patterns focus on how classes and objects are composed to build larger, flexible, and maintainable structures.
+
+| # | Pattern | Core Idea | Practical Example |
+|---|---|---|---|
+| 1 | Adapter | Make incompatible interfaces work together | Integrating third-party payment gateways |
+| 2 | Bridge | Separate abstraction from implementation | Supporting multiple notification types and delivery channels |
+| 3 | Composite | Represent hierarchical structures as trees | Restaurant menus with categories and individual food items |
+| 4 | Decorator | Dynamically add responsibilities to objects | Adding extra services or charges to food orders |
+| 5 | Facade | Provide a simplified interface to complex subsystems | Simplifying the complete order placement workflow |
+| 6 | Proxy | Control access to another object | Controlling access to payment or delivery services |
+
+![Structural Design Patterns](images/Structural%20Design%20Patterns%20Cheat%20Sheet.png)
+
+### Key Takeaways
+
+- Prefer composition when extending object functionality.
+- Reduce dependencies between complex subsystems.
+- Create flexible object structures.
+- Control access and simplify interactions between components.
+
+**Status:** All six implemented.
+
+## 2.3 Behavioral Design Patterns
+
+Behavioral patterns focus on communication, responsibility distribution, and interaction between objects.
+
+| # | Pattern | Core Idea | Practical Example |
+|---|---|---|---|
+| 1 | Chain of Responsibility | Pass requests through a chain of handlers | Order validation and approval pipeline |
+| 2 | Command | Encapsulate requests as objects | Placing, cancelling, and updating orders |
+| 3 | Iterator | Traverse collections without exposing internal structure | Traversing restaurant menus |
+| 4 | Mediator | Centralize communication between components | Coordinating communication between order, payment, and delivery services |
+| 5 | Observer | Notify multiple observers about state changes | Sending order status notifications |
+| 6 | State | Change object behaviour based on its current state | Managing order lifecycle transitions |
+| 7 | Strategy | Encapsulate interchangeable algorithms | Payment processing and pricing strategies |
+| 8 | Template Method | Define an algorithm skeleton while allowing subclasses to customize specific steps | Different order processing workflows |
+
+![Behavioral Design Patterns](images/Behavioral%20Design%20Patterns%20Cheat%20Sheet.png)
+
+### Key Takeaways
+
+- Reduce direct dependencies between interacting objects.
+- Encapsulate changing behaviour.
+- Make workflows extensible.
+- Manage state transitions and event-driven communication.
+- Separate algorithms from the objects that use them.
+
+**Status:** All eight implemented.
+
+---
+
+# 3. Practical Examples
 
 The primary running example throughout the repository is a Food Delivery Service.
 
 Some of the scenarios explored include:
 
-- Payment processing using different payment strategies.
-- Order status notifications using Observer.
-- Adding additional order services using Decorator.
-- Creating payment objects using Factory patterns.
-- Managing order lifecycle transitions using State.
-- Integrating third-party payment gateways using Adapter.
+| Scenario | Design Pattern |
+|---|---|
+| Processing payments using different payment methods | Strategy |
+| Notifying customers about order status changes | Observer |
+| Adding additional services to an order | Decorator |
+| Creating payment objects | Simple Factory |
+| Creating related families of services | Abstract Factory |
+| Managing order lifecycle transitions | State |
+| Integrating third-party payment gateways | Adapter |
+| Simplifying order placement workflows | Facade |
+| Encapsulating order operations | Command |
+| Validating requests through multiple handlers | Chain of Responsibility |
+| Controlling access to services | Proxy |
+| Constructing complex orders | Builder |
+| Cloning existing configurations | Prototype |
+| Coordinating communication between components | Mediator |
+| Traversing restaurant menus | Iterator |
+| Separating notification abstractions from delivery mechanisms | Bridge |
+| Representing nested menu categories | Composite |
+| Defining reusable order processing workflows | Template Method |
 
-These examples demonstrate how design patterns can be applied to real application requirements rather than learning definitions in isolation.
+These implementations demonstrate how design patterns address practical software engineering requirements rather than learning definitions in isolation.
 
-## 4. Learning Approach
+---
 
-Each important concept is studied using the following approach:
+# 4. Learning Approach
+
+Each important concept follows a structured learning approach:
 
 1. Understand the real-world problem.
 2. Identify the limitations of a basic implementation.
-3. Apply the relevant design principle or pattern.
-4. Implement the solution in Java.
-5. Understand class relationships and UML diagrams.
-6. Trace the execution flow.
-7. Compare similar design patterns.
-8. Explore industry applications and interview questions.
-9. Practice through coding exercises.
+3. Understand the core idea behind the design principle or pattern.
+4. Identify the participating classes and their responsibilities.
+5. Implement the solution using Java.
+6. Visualize class relationships through UML diagrams.
+7. Trace the execution flow.
+8. Compare similar design patterns.
+9. Explore industry applications and interview questions.
+10. Practice through coding exercises.
 
-## 5. Technologies
+The focus is on understanding **why a pattern is needed, when to use it, and what trade-offs it introduces**, rather than simply memorizing its structure.
 
-- **Language:** Java
-- **Core Concepts:** Object-Oriented Programming (OOP)
-- **Design Principles:** SOLID
-- **Design Patterns:** Gang of Four (GoF)
-- **Tools:** IntelliJ IDEA / VS Code, Git, GitHub
+---
 
-## 6. Goals
+# 5. Technologies and Concepts
+
+| Category | Technologies / Concepts |
+|---|---|
+| Programming Language | Java |
+| Programming Paradigm | Object-Oriented Programming |
+| Design Principles | SOLID |
+| Design Patterns | Creational, Structural, Behavioral |
+| Core Concepts | Abstraction, Encapsulation, Inheritance, Polymorphism |
+| Development Tools | IntelliJ IDEA, VS Code |
+| Version Control | Git and GitHub |
+| Design Documentation | UML Class Diagrams |
+
+---
+
+# 6. Learning Goals
 
 - Develop a strong understanding of object-oriented design.
 - Write clean, modular, and maintainable Java code.
 - Understand when and why to use specific design patterns.
-- Improve LLD interview problem-solving skills.
+- Improve Low-Level Design interview problem-solving skills.
 - Apply SOLID principles and design patterns to real-world backend systems.
+- Understand object relationships, dependencies, and communication.
 - Build complete LLD projects based on practical software engineering scenarios.
 
-## 7. Progress
+---
 
-- [x] SOLID Principles
-- [x] Strategy Pattern
-- [x] Observer Pattern
-- [x] Decorator Pattern
-- [x] Simple Factory Pattern
-- [x] Abstract Factory Pattern
-- [x] Singleton Pattern
-- [x] Chain of Responsibility Pattern
-- [x] Proxy Pattern
-- [x] Builder Pattern
-- [x] State Pattern
-- [x] Adapter Pattern
-- [ ] Facade Pattern
-- [ ] Command Pattern
-- [ ] Template Method Pattern
-- [ ] Composite Pattern
-- [ ] Bridge Pattern
-- [ ] Mediator Pattern
-- [ ] Iterator Pattern
-- [ ] Prototype Pattern
+# 7. Progress Tracker
 
-## 8. Future Work
+### SOLID Principles
 
-After covering the essential design patterns, this repository will expand to complete Low-Level Design problems, including:
+- [x] Single Responsibility Principle
+- [x] Open/Closed Principle
+- [x] Liskov Substitution Principle
+- [x] Interface Segregation Principle
+- [x] Dependency Inversion Principle
 
-- Parking Lot System
-- Elevator System
-- Food Delivery System
-- Library Management System
-- Splitwise
-- Movie Ticket Booking System
-- Notification System
+### Creational Patterns
 
-The focus will be on combining object-oriented principles, design patterns, and practical software design decisions.
+- [x] Simple Factory
+- [x] Abstract Factory
+- [x] Builder
+- [x] Prototype
+- [x] Singleton
+
+### Structural Patterns
+
+- [x] Adapter
+- [x] Bridge
+- [x] Composite
+- [x] Decorator
+- [x] Facade
+- [x] Proxy
+
+### Behavioral Patterns
+
+- [x] Chain of Responsibility
+- [x] Command
+- [x] Iterator
+- [x] Mediator
+- [x] Observer
+- [x] State
+- [x] Strategy
+- [x] Template Method
+
+---
+
+# 8. Future Work
+
+After establishing a foundation in SOLID principles and design patterns, the repository will expand towards complete Low-Level Design problems.
+
+### Planned LLD Projects
+
+- [ ] Parking Lot System
+- [ ] Elevator System
+- [ ] Food Delivery System
+- [ ] Library Management System
+- [ ] Splitwise
+- [ ] Movie Ticket Booking System
+- [ ] Notification System
+
+### Future Areas of Exploration
+
+- Object-oriented analysis and design
+- UML class and sequence diagrams
+- Class relationships and object collaboration
+- Concurrency and thread safety
+- Database schema design
+- Extensible API and service design
+- Design trade-offs and scalability considerations
+- Common LLD interview problems
+
+The focus will be on combining object-oriented principles, design patterns, and practical software engineering decisions to design complete, extensible systems.
 
 ---
 
 **Learning by designing, implementing, and improving.**
-
